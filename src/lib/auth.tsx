@@ -2,28 +2,29 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from "
 import type { Session, User } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
 
-export type AppRole = "patient" | "doctor" | "admin";
+type Role = "admin" | "vendor" | "customer";
 
-type AuthCtx = {
+interface AuthCtx {
   user: User | null;
   session: Session | null;
-  roles: AppRole[];
+  roles: Role[];
   loading: boolean;
-  signOut: () => Promise<void>;
+  isVendor: boolean;
   refreshRoles: () => Promise<void>;
-};
+  signOut: () => Promise<void>;
+}
 
 const Ctx = createContext<AuthCtx | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<User | null>(null);
   const [session, setSession] = useState<Session | null>(null);
-  const [roles, setRoles] = useState<AppRole[]>([]);
+  const [user, setUser] = useState<User | null>(null);
+  const [roles, setRoles] = useState<Role[]>([]);
   const [loading, setLoading] = useState(true);
 
   const loadRoles = async (uid: string) => {
     const { data } = await supabase.from("user_roles").select("role").eq("user_id", uid);
-    setRoles((data ?? []).map((r: { role: AppRole }) => r.role));
+    setRoles((data ?? []).map((r) => r.role as Role));
   };
 
   useEffect(() => {
@@ -31,37 +32,38 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setSession(s);
       setUser(s?.user ?? null);
       if (s?.user) {
-        setTimeout(() => void loadRoles(s.user.id), 0);
+        setTimeout(() => loadRoles(s.user.id), 0);
       } else {
         setRoles([]);
       }
     });
-    supabase.auth.getSession().then(({ data }) => {
-      setSession(data.session);
-      setUser(data.session?.user ?? null);
-      if (data.session?.user) void loadRoles(data.session.user.id);
+    supabase.auth.getSession().then(({ data: { session: s } }) => {
+      setSession(s);
+      setUser(s?.user ?? null);
+      if (s?.user) loadRoles(s.user.id);
       setLoading(false);
     });
     return () => sub.subscription.unsubscribe();
   }, []);
 
-  const signOut = async () => {
-    await supabase.auth.signOut();
+  const value: AuthCtx = {
+    user,
+    session,
+    roles,
+    loading,
+    isVendor: roles.includes("vendor"),
+    refreshRoles: async () => {
+      if (user) await loadRoles(user.id);
+    },
+    signOut: async () => {
+      await supabase.auth.signOut();
+    },
   };
-
-  const refreshRoles = async () => {
-    if (user) await loadRoles(user.id);
-  };
-
-  return (
-    <Ctx.Provider value={{ user, session, roles, loading, signOut, refreshRoles }}>
-      {children}
-    </Ctx.Provider>
-  );
+  return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 
 export function useAuth() {
-  const ctx = useContext(Ctx);
-  if (!ctx) throw new Error("useAuth must be used within AuthProvider");
-  return ctx;
+  const c = useContext(Ctx);
+  if (!c) throw new Error("useAuth must be used within AuthProvider");
+  return c;
 }
