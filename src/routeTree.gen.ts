@@ -9,35 +9,77 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as VendorRouteImport } from './routes/vendor'
+import { Route as UploadRouteImport } from './routes/upload'
+import { Route as RecentUploadsRouteImport } from './routes/recent-uploads'
+import { Route as HowItWorksRouteImport } from './routes/how-it-works'
 import { Route as DoctorRouteImport } from './routes/doctor'
-import { Route as AppRouteImport } from './routes/app'
-import { Route as AdminRouteImport } from './routes/admin'
+import { Route as CategoriesRouteImport } from './routes/categories'
+import { Route as BrowseRouteImport } from './routes/browse'
+import { Route as BookingsRouteImport } from './routes/bookings'
+import { Route as BecomeVendorRouteImport } from './routes/become-vendor'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as AccountRouteImport } from './routes/account'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AppIndexRouteImport } from './routes/app.index'
+import { Route as VendorNewRouteImport } from './routes/vendor.new'
+import { Route as ProductsIdRouteImport } from './routes/products.$id'
 import { Route as DoctorSetupRouteImport } from './routes/doctor.setup'
-import { Route as AuthSignupRouteImport } from './routes/auth.signup'
-import { Route as AuthLoginRouteImport } from './routes/auth.login'
-import { Route as AppSymptomsRouteImport } from './routes/app.symptoms'
-import { Route as AppReportsRouteImport } from './routes/app.reports'
-import { Route as AppRemindersRouteImport } from './routes/app.reminders'
-import { Route as AppProfileRouteImport } from './routes/app.profile'
-import { Route as AppMedicinesRouteImport } from './routes/app.medicines'
 import { Route as AppDoctorsRouteImport } from './routes/app.doctors'
-import { Route as AppCartRouteImport } from './routes/app.cart'
 
+const VendorRoute = VendorRouteImport.update({
+  id: '/vendor',
+  path: '/vendor',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UploadRoute = UploadRouteImport.update({
+  id: '/upload',
+  path: '/upload',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RecentUploadsRoute = RecentUploadsRouteImport.update({
+  id: '/recent-uploads',
+  path: '/recent-uploads',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HowItWorksRoute = HowItWorksRouteImport.update({
+  id: '/how-it-works',
+  path: '/how-it-works',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DoctorRoute = DoctorRouteImport.update({
   id: '/doctor',
   path: '/doctor',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AppRoute = AppRouteImport.update({
-  id: '/app',
-  path: '/app',
+const CategoriesRoute = CategoriesRouteImport.update({
+  id: '/categories',
+  path: '/categories',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminRoute = AdminRouteImport.update({
-  id: '/admin',
-  path: '/admin',
+const BrowseRoute = BrowseRouteImport.update({
+  id: '/browse',
+  path: '/browse',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BookingsRoute = BookingsRouteImport.update({
+  id: '/bookings',
+  path: '/bookings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BecomeVendorRoute = BecomeVendorRouteImport.update({
+  id: '/become-vendor',
+  path: '/become-vendor',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AccountRoute = AccountRouteImport.update({
+  id: '/account',
+  path: '/account',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
@@ -46,176 +88,197 @@ const IndexRoute = IndexRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const AppIndexRoute = AppIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => AppRoute,
+  id: '/app/',
+  path: '/app/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VendorNewRoute = VendorNewRouteImport.update({
+  id: '/new',
+  path: '/new',
+  getParentRoute: () => VendorRoute,
+} as any)
+const ProductsIdRoute = ProductsIdRouteImport.update({
+  id: '/products/$id',
+  path: '/products/$id',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const DoctorSetupRoute = DoctorSetupRouteImport.update({
   id: '/setup',
   path: '/setup',
   getParentRoute: () => DoctorRoute,
 } as any)
-const AuthSignupRoute = AuthSignupRouteImport.update({
-  id: '/auth/signup',
-  path: '/auth/signup',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthLoginRoute = AuthLoginRouteImport.update({
-  id: '/auth/login',
-  path: '/auth/login',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AppSymptomsRoute = AppSymptomsRouteImport.update({
-  id: '/symptoms',
-  path: '/symptoms',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppReportsRoute = AppReportsRouteImport.update({
-  id: '/reports',
-  path: '/reports',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppRemindersRoute = AppRemindersRouteImport.update({
-  id: '/reminders',
-  path: '/reminders',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppProfileRoute = AppProfileRouteImport.update({
-  id: '/profile',
-  path: '/profile',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppMedicinesRoute = AppMedicinesRouteImport.update({
-  id: '/medicines',
-  path: '/medicines',
-  getParentRoute: () => AppRoute,
-} as any)
 const AppDoctorsRoute = AppDoctorsRouteImport.update({
-  id: '/doctors',
-  path: '/doctors',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppCartRoute = AppCartRouteImport.update({
-  id: '/cart',
-  path: '/cart',
-  getParentRoute: () => AppRoute,
+  id: '/app/doctors',
+  path: '/app/doctors',
+  getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/admin': typeof AdminRoute
-  '/app': typeof AppRouteWithChildren
+  '/account': typeof AccountRoute
+  '/auth': typeof AuthRoute
+  '/become-vendor': typeof BecomeVendorRoute
+  '/bookings': typeof BookingsRoute
+  '/browse': typeof BrowseRoute
+  '/categories': typeof CategoriesRoute
   '/doctor': typeof DoctorRouteWithChildren
-  '/app/cart': typeof AppCartRoute
+  '/how-it-works': typeof HowItWorksRoute
+  '/recent-uploads': typeof RecentUploadsRoute
+  '/upload': typeof UploadRoute
+  '/vendor': typeof VendorRouteWithChildren
   '/app/doctors': typeof AppDoctorsRoute
-  '/app/medicines': typeof AppMedicinesRoute
-  '/app/profile': typeof AppProfileRoute
-  '/app/reminders': typeof AppRemindersRoute
-  '/app/reports': typeof AppReportsRoute
-  '/app/symptoms': typeof AppSymptomsRoute
-  '/auth/login': typeof AuthLoginRoute
-  '/auth/signup': typeof AuthSignupRoute
   '/doctor/setup': typeof DoctorSetupRoute
+  '/products/$id': typeof ProductsIdRoute
+  '/vendor/new': typeof VendorNewRoute
   '/app/': typeof AppIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/admin': typeof AdminRoute
+  '/account': typeof AccountRoute
+  '/auth': typeof AuthRoute
+  '/become-vendor': typeof BecomeVendorRoute
+  '/bookings': typeof BookingsRoute
+  '/browse': typeof BrowseRoute
+  '/categories': typeof CategoriesRoute
   '/doctor': typeof DoctorRouteWithChildren
-  '/app/cart': typeof AppCartRoute
+  '/how-it-works': typeof HowItWorksRoute
+  '/recent-uploads': typeof RecentUploadsRoute
+  '/upload': typeof UploadRoute
+  '/vendor': typeof VendorRouteWithChildren
   '/app/doctors': typeof AppDoctorsRoute
-  '/app/medicines': typeof AppMedicinesRoute
-  '/app/profile': typeof AppProfileRoute
-  '/app/reminders': typeof AppRemindersRoute
-  '/app/reports': typeof AppReportsRoute
-  '/app/symptoms': typeof AppSymptomsRoute
-  '/auth/login': typeof AuthLoginRoute
-  '/auth/signup': typeof AuthSignupRoute
   '/doctor/setup': typeof DoctorSetupRoute
+  '/products/$id': typeof ProductsIdRoute
+  '/vendor/new': typeof VendorNewRoute
   '/app': typeof AppIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/admin': typeof AdminRoute
-  '/app': typeof AppRouteWithChildren
+  '/account': typeof AccountRoute
+  '/auth': typeof AuthRoute
+  '/become-vendor': typeof BecomeVendorRoute
+  '/bookings': typeof BookingsRoute
+  '/browse': typeof BrowseRoute
+  '/categories': typeof CategoriesRoute
   '/doctor': typeof DoctorRouteWithChildren
-  '/app/cart': typeof AppCartRoute
+  '/how-it-works': typeof HowItWorksRoute
+  '/recent-uploads': typeof RecentUploadsRoute
+  '/upload': typeof UploadRoute
+  '/vendor': typeof VendorRouteWithChildren
   '/app/doctors': typeof AppDoctorsRoute
-  '/app/medicines': typeof AppMedicinesRoute
-  '/app/profile': typeof AppProfileRoute
-  '/app/reminders': typeof AppRemindersRoute
-  '/app/reports': typeof AppReportsRoute
-  '/app/symptoms': typeof AppSymptomsRoute
-  '/auth/login': typeof AuthLoginRoute
-  '/auth/signup': typeof AuthSignupRoute
   '/doctor/setup': typeof DoctorSetupRoute
+  '/products/$id': typeof ProductsIdRoute
+  '/vendor/new': typeof VendorNewRoute
   '/app/': typeof AppIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/admin'
-    | '/app'
+    | '/account'
+    | '/auth'
+    | '/become-vendor'
+    | '/bookings'
+    | '/browse'
+    | '/categories'
     | '/doctor'
-    | '/app/cart'
+    | '/how-it-works'
+    | '/recent-uploads'
+    | '/upload'
+    | '/vendor'
     | '/app/doctors'
-    | '/app/medicines'
-    | '/app/profile'
-    | '/app/reminders'
-    | '/app/reports'
-    | '/app/symptoms'
-    | '/auth/login'
-    | '/auth/signup'
     | '/doctor/setup'
+    | '/products/$id'
+    | '/vendor/new'
     | '/app/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/admin'
+    | '/account'
+    | '/auth'
+    | '/become-vendor'
+    | '/bookings'
+    | '/browse'
+    | '/categories'
     | '/doctor'
-    | '/app/cart'
+    | '/how-it-works'
+    | '/recent-uploads'
+    | '/upload'
+    | '/vendor'
     | '/app/doctors'
-    | '/app/medicines'
-    | '/app/profile'
-    | '/app/reminders'
-    | '/app/reports'
-    | '/app/symptoms'
-    | '/auth/login'
-    | '/auth/signup'
     | '/doctor/setup'
+    | '/products/$id'
+    | '/vendor/new'
     | '/app'
   id:
     | '__root__'
     | '/'
-    | '/admin'
-    | '/app'
+    | '/account'
+    | '/auth'
+    | '/become-vendor'
+    | '/bookings'
+    | '/browse'
+    | '/categories'
     | '/doctor'
-    | '/app/cart'
+    | '/how-it-works'
+    | '/recent-uploads'
+    | '/upload'
+    | '/vendor'
     | '/app/doctors'
-    | '/app/medicines'
-    | '/app/profile'
-    | '/app/reminders'
-    | '/app/reports'
-    | '/app/symptoms'
-    | '/auth/login'
-    | '/auth/signup'
     | '/doctor/setup'
+    | '/products/$id'
+    | '/vendor/new'
     | '/app/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AdminRoute: typeof AdminRoute
-  AppRoute: typeof AppRouteWithChildren
+  AccountRoute: typeof AccountRoute
+  AuthRoute: typeof AuthRoute
+  BecomeVendorRoute: typeof BecomeVendorRoute
+  BookingsRoute: typeof BookingsRoute
+  BrowseRoute: typeof BrowseRoute
+  CategoriesRoute: typeof CategoriesRoute
   DoctorRoute: typeof DoctorRouteWithChildren
-  AuthLoginRoute: typeof AuthLoginRoute
-  AuthSignupRoute: typeof AuthSignupRoute
+  HowItWorksRoute: typeof HowItWorksRoute
+  RecentUploadsRoute: typeof RecentUploadsRoute
+  UploadRoute: typeof UploadRoute
+  VendorRoute: typeof VendorRouteWithChildren
+  AppDoctorsRoute: typeof AppDoctorsRoute
+  ProductsIdRoute: typeof ProductsIdRoute
+  AppIndexRoute: typeof AppIndexRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/vendor': {
+      id: '/vendor'
+      path: '/vendor'
+      fullPath: '/vendor'
+      preLoaderRoute: typeof VendorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/upload': {
+      id: '/upload'
+      path: '/upload'
+      fullPath: '/upload'
+      preLoaderRoute: typeof UploadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/recent-uploads': {
+      id: '/recent-uploads'
+      path: '/recent-uploads'
+      fullPath: '/recent-uploads'
+      preLoaderRoute: typeof RecentUploadsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/how-it-works': {
+      id: '/how-it-works'
+      path: '/how-it-works'
+      fullPath: '/how-it-works'
+      preLoaderRoute: typeof HowItWorksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/doctor': {
       id: '/doctor'
       path: '/doctor'
@@ -223,18 +286,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DoctorRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/app': {
-      id: '/app'
-      path: '/app'
-      fullPath: '/app'
-      preLoaderRoute: typeof AppRouteImport
+    '/categories': {
+      id: '/categories'
+      path: '/categories'
+      fullPath: '/categories'
+      preLoaderRoute: typeof CategoriesRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/admin': {
-      id: '/admin'
-      path: '/admin'
-      fullPath: '/admin'
-      preLoaderRoute: typeof AdminRouteImport
+    '/browse': {
+      id: '/browse'
+      path: '/browse'
+      fullPath: '/browse'
+      preLoaderRoute: typeof BrowseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bookings': {
+      id: '/bookings'
+      path: '/bookings'
+      fullPath: '/bookings'
+      preLoaderRoute: typeof BookingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/become-vendor': {
+      id: '/become-vendor'
+      path: '/become-vendor'
+      fullPath: '/become-vendor'
+      preLoaderRoute: typeof BecomeVendorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/account': {
+      id: '/account'
+      path: '/account'
+      fullPath: '/account'
+      preLoaderRoute: typeof AccountRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/': {
@@ -246,10 +337,24 @@ declare module '@tanstack/react-router' {
     }
     '/app/': {
       id: '/app/'
-      path: '/'
+      path: '/app'
       fullPath: '/app/'
       preLoaderRoute: typeof AppIndexRouteImport
-      parentRoute: typeof AppRoute
+      parentRoute: typeof rootRouteImport
+    }
+    '/vendor/new': {
+      id: '/vendor/new'
+      path: '/new'
+      fullPath: '/vendor/new'
+      preLoaderRoute: typeof VendorNewRouteImport
+      parentRoute: typeof VendorRoute
+    }
+    '/products/$id': {
+      id: '/products/$id'
+      path: '/products/$id'
+      fullPath: '/products/$id'
+      preLoaderRoute: typeof ProductsIdRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/doctor/setup': {
       id: '/doctor/setup'
@@ -258,95 +363,15 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DoctorSetupRouteImport
       parentRoute: typeof DoctorRoute
     }
-    '/auth/signup': {
-      id: '/auth/signup'
-      path: '/auth/signup'
-      fullPath: '/auth/signup'
-      preLoaderRoute: typeof AuthSignupRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/auth/login': {
-      id: '/auth/login'
-      path: '/auth/login'
-      fullPath: '/auth/login'
-      preLoaderRoute: typeof AuthLoginRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/app/symptoms': {
-      id: '/app/symptoms'
-      path: '/symptoms'
-      fullPath: '/app/symptoms'
-      preLoaderRoute: typeof AppSymptomsRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/reports': {
-      id: '/app/reports'
-      path: '/reports'
-      fullPath: '/app/reports'
-      preLoaderRoute: typeof AppReportsRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/reminders': {
-      id: '/app/reminders'
-      path: '/reminders'
-      fullPath: '/app/reminders'
-      preLoaderRoute: typeof AppRemindersRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/profile': {
-      id: '/app/profile'
-      path: '/profile'
-      fullPath: '/app/profile'
-      preLoaderRoute: typeof AppProfileRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/medicines': {
-      id: '/app/medicines'
-      path: '/medicines'
-      fullPath: '/app/medicines'
-      preLoaderRoute: typeof AppMedicinesRouteImport
-      parentRoute: typeof AppRoute
-    }
     '/app/doctors': {
       id: '/app/doctors'
-      path: '/doctors'
+      path: '/app/doctors'
       fullPath: '/app/doctors'
       preLoaderRoute: typeof AppDoctorsRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/cart': {
-      id: '/app/cart'
-      path: '/cart'
-      fullPath: '/app/cart'
-      preLoaderRoute: typeof AppCartRouteImport
-      parentRoute: typeof AppRoute
+      parentRoute: typeof rootRouteImport
     }
   }
 }
-
-interface AppRouteChildren {
-  AppCartRoute: typeof AppCartRoute
-  AppDoctorsRoute: typeof AppDoctorsRoute
-  AppMedicinesRoute: typeof AppMedicinesRoute
-  AppProfileRoute: typeof AppProfileRoute
-  AppRemindersRoute: typeof AppRemindersRoute
-  AppReportsRoute: typeof AppReportsRoute
-  AppSymptomsRoute: typeof AppSymptomsRoute
-  AppIndexRoute: typeof AppIndexRoute
-}
-
-const AppRouteChildren: AppRouteChildren = {
-  AppCartRoute: AppCartRoute,
-  AppDoctorsRoute: AppDoctorsRoute,
-  AppMedicinesRoute: AppMedicinesRoute,
-  AppProfileRoute: AppProfileRoute,
-  AppRemindersRoute: AppRemindersRoute,
-  AppReportsRoute: AppReportsRoute,
-  AppSymptomsRoute: AppSymptomsRoute,
-  AppIndexRoute: AppIndexRoute,
-}
-
-const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
 
 interface DoctorRouteChildren {
   DoctorSetupRoute: typeof DoctorSetupRoute
@@ -359,13 +384,33 @@ const DoctorRouteChildren: DoctorRouteChildren = {
 const DoctorRouteWithChildren =
   DoctorRoute._addFileChildren(DoctorRouteChildren)
 
+interface VendorRouteChildren {
+  VendorNewRoute: typeof VendorNewRoute
+}
+
+const VendorRouteChildren: VendorRouteChildren = {
+  VendorNewRoute: VendorNewRoute,
+}
+
+const VendorRouteWithChildren =
+  VendorRoute._addFileChildren(VendorRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AdminRoute: AdminRoute,
-  AppRoute: AppRouteWithChildren,
+  AccountRoute: AccountRoute,
+  AuthRoute: AuthRoute,
+  BecomeVendorRoute: BecomeVendorRoute,
+  BookingsRoute: BookingsRoute,
+  BrowseRoute: BrowseRoute,
+  CategoriesRoute: CategoriesRoute,
   DoctorRoute: DoctorRouteWithChildren,
-  AuthLoginRoute: AuthLoginRoute,
-  AuthSignupRoute: AuthSignupRoute,
+  HowItWorksRoute: HowItWorksRoute,
+  RecentUploadsRoute: RecentUploadsRoute,
+  UploadRoute: UploadRoute,
+  VendorRoute: VendorRouteWithChildren,
+  AppDoctorsRoute: AppDoctorsRoute,
+  ProductsIdRoute: ProductsIdRoute,
+  AppIndexRoute: AppIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
