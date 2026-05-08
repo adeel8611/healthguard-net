@@ -1,7 +1,5 @@
 import { Outlet, Link, createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
 import { AuthProvider } from "@/lib/auth";
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
 import { Toaster } from "@/components/ui/sonner";
 
 import appCss from "../styles.css?url";
@@ -23,10 +21,10 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "RentX — Rent dresses, cars & more" },
-      { name: "description", content: "RentX is a multi-category rental marketplace. Rent dresses, cars, accessories, and more from trusted owners." },
-      { property: "og:title", content: "RentX — Rent dresses, cars & more" },
-      { property: "og:description", content: "A modern rental marketplace for every occasion." },
+      { title: "CareNest — Your health companion" },
+      { name: "description", content: "CareNest helps patients manage medicines, doctors, lab reports and symptoms in one friendly place." },
+      { property: "og:title", content: "CareNest" },
+      { property: "og:description", content: "Your friendly health companion." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -52,13 +50,7 @@ function RootShell({ children }: { children: React.ReactNode }) {
 function RootComponent() {
   return (
     <AuthProvider>
-      <div className="flex min-h-screen flex-col">
-        <Header />
-        <main className="flex-1">
-          <Outlet />
-        </main>
-        <Footer />
-      </div>
+      <Outlet />
       <Toaster />
     </AuthProvider>
   );

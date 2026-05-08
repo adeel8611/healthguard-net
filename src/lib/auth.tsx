@@ -2,14 +2,14 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from "
 import type { Session, User } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
 
-type Role = "admin" | "vendor" | "customer";
+type Role = "admin" | "doctor" | "patient";
 
 interface AuthCtx {
   user: User | null;
   session: Session | null;
   roles: Role[];
   loading: boolean;
-  isVendor: boolean;
+  isDoctor: boolean;
   refreshRoles: () => Promise<void>;
   signOut: () => Promise<void>;
 }
@@ -51,7 +51,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     session,
     roles,
     loading,
-    isVendor: roles.includes("vendor"),
+    isDoctor: roles.includes("doctor"),
     refreshRoles: async () => {
       if (user) await loadRoles(user.id);
     },
