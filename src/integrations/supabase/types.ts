@@ -14,167 +14,278 @@ export type Database = {
   }
   public: {
     Tables: {
-      anonymous_uploads: {
-        Row: {
-          category: string
-          created_at: string
-          description: string | null
-          files_count: number
-          files_metadata: Json
-          id: string
-          session_id: string
-          uploaded_at: string
-        }
-        Insert: {
-          category: string
-          created_at?: string
-          description?: string | null
-          files_count: number
-          files_metadata: Json
-          id?: string
-          session_id: string
-          uploaded_at?: string
-        }
-        Update: {
-          category?: string
-          created_at?: string
-          description?: string | null
-          files_count?: number
-          files_metadata?: Json
-          id?: string
-          session_id?: string
-          uploaded_at?: string
-        }
-        Relationships: []
-      }
-      bookings: {
+      appointments: {
         Row: {
           created_at: string
-          customer_id: string
-          end_date: string
+          doctor_id: string
           id: string
-          product_id: string
-          start_date: string
-          status: Database["public"]["Enums"]["booking_status"]
-          total_price: number
+          notes: string | null
+          patient_id: string
+          reason: string | null
+          scheduled_at: string
+          status: Database["public"]["Enums"]["appointment_status"]
+          updated_at: string
         }
         Insert: {
           created_at?: string
-          customer_id: string
-          end_date: string
+          doctor_id: string
           id?: string
-          product_id: string
-          start_date: string
-          status?: Database["public"]["Enums"]["booking_status"]
-          total_price: number
+          notes?: string | null
+          patient_id: string
+          reason?: string | null
+          scheduled_at: string
+          status?: Database["public"]["Enums"]["appointment_status"]
+          updated_at?: string
         }
         Update: {
           created_at?: string
-          customer_id?: string
-          end_date?: string
+          doctor_id?: string
           id?: string
-          product_id?: string
-          start_date?: string
-          status?: Database["public"]["Enums"]["booking_status"]
-          total_price?: number
+          notes?: string | null
+          patient_id?: string
+          reason?: string | null
+          scheduled_at?: string
+          status?: Database["public"]["Enums"]["appointment_status"]
+          updated_at?: string
         }
         Relationships: [
           {
-            foreignKeyName: "bookings_product_id_fkey"
-            columns: ["product_id"]
+            foreignKeyName: "appointments_doctor_id_fkey"
+            columns: ["doctor_id"]
             isOneToOne: false
-            referencedRelation: "products"
+            referencedRelation: "doctors"
             referencedColumns: ["id"]
           },
         ]
       }
-      categories: {
+      doctors: {
         Row: {
-          cover_url: string | null
+          available_days: string[] | null
+          bio: string | null
+          consultation_fee: number | null
           created_at: string
-          description: string | null
-          icon: string | null
+          experience_years: number | null
           id: string
-          name: string
-          slug: string
+          location: string | null
+          rating: number | null
+          specialization: string
+          updated_at: string
+          user_id: string
         }
         Insert: {
-          cover_url?: string | null
+          available_days?: string[] | null
+          bio?: string | null
+          consultation_fee?: number | null
           created_at?: string
-          description?: string | null
-          icon?: string | null
+          experience_years?: number | null
           id?: string
-          name: string
-          slug: string
+          location?: string | null
+          rating?: number | null
+          specialization: string
+          updated_at?: string
+          user_id: string
         }
         Update: {
-          cover_url?: string | null
+          available_days?: string[] | null
+          bio?: string | null
+          consultation_fee?: number | null
           created_at?: string
-          description?: string | null
-          icon?: string | null
+          experience_years?: number | null
+          id?: string
+          location?: string | null
+          rating?: number | null
+          specialization?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      lab_reports: {
+        Row: {
+          created_at: string
+          extracted_data: Json | null
+          file_path: string
+          file_type: string | null
+          id: string
+          notes: string | null
+          report_date: string | null
+          report_type: string | null
+          title: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          extracted_data?: Json | null
+          file_path: string
+          file_type?: string | null
+          id?: string
+          notes?: string | null
+          report_date?: string | null
+          report_type?: string | null
+          title: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          extracted_data?: Json | null
+          file_path?: string
+          file_type?: string | null
+          id?: string
+          notes?: string | null
+          report_date?: string | null
+          report_type?: string | null
+          title?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      medicine_favorites: {
+        Row: {
+          created_at: string
+          id: string
+          medicine_id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          medicine_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          medicine_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "medicine_favorites_medicine_id_fkey"
+            columns: ["medicine_id"]
+            isOneToOne: false
+            referencedRelation: "medicines"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      medicine_reminders: {
+        Row: {
+          created_at: string
+          days_of_week: number[]
+          dosage: string | null
+          id: string
+          is_active: boolean
+          medicine_id: string | null
+          medicine_name: string
+          notes: string | null
+          times: string[]
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          days_of_week?: number[]
+          dosage?: string | null
+          id?: string
+          is_active?: boolean
+          medicine_id?: string | null
+          medicine_name: string
+          notes?: string | null
+          times?: string[]
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          days_of_week?: number[]
+          dosage?: string | null
+          id?: string
+          is_active?: boolean
+          medicine_id?: string | null
+          medicine_name?: string
+          notes?: string | null
+          times?: string[]
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "medicine_reminders_medicine_id_fkey"
+            columns: ["medicine_id"]
+            isOneToOne: false
+            referencedRelation: "medicines"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      medicines: {
+        Row: {
+          category: string | null
+          created_at: string
+          dosage: string | null
+          generic_name: string | null
+          id: string
+          name: string
+          precautions: string | null
+          side_effects: string | null
+          usage: string | null
+        }
+        Insert: {
+          category?: string | null
+          created_at?: string
+          dosage?: string | null
+          generic_name?: string | null
+          id?: string
+          name: string
+          precautions?: string | null
+          side_effects?: string | null
+          usage?: string | null
+        }
+        Update: {
+          category?: string | null
+          created_at?: string
+          dosage?: string | null
+          generic_name?: string | null
           id?: string
           name?: string
-          slug?: string
+          precautions?: string | null
+          side_effects?: string | null
+          usage?: string | null
         }
         Relationships: []
       }
-      products: {
+      messages: {
         Row: {
-          category_id: string | null
+          content: string
           created_at: string
-          description: string | null
           id: string
-          images: string[]
-          is_approved: boolean
-          is_available: boolean
-          location: string | null
-          price_per_day: number
-          title: string
-          updated_at: string
-          vendor_id: string | null
+          read: boolean
+          receiver_id: string
+          sender_id: string
         }
         Insert: {
-          category_id?: string | null
+          content: string
           created_at?: string
-          description?: string | null
           id?: string
-          images?: string[]
-          is_approved?: boolean
-          is_available?: boolean
-          location?: string | null
-          price_per_day: number
-          title: string
-          updated_at?: string
-          vendor_id?: string | null
+          read?: boolean
+          receiver_id: string
+          sender_id: string
         }
         Update: {
-          category_id?: string | null
+          content?: string
           created_at?: string
-          description?: string | null
           id?: string
-          images?: string[]
-          is_approved?: boolean
-          is_available?: boolean
-          location?: string | null
-          price_per_day?: number
-          title?: string
-          updated_at?: string
-          vendor_id?: string | null
+          read?: boolean
+          receiver_id?: string
+          sender_id?: string
         }
-        Relationships: [
-          {
-            foreignKeyName: "products_category_id_fkey"
-            columns: ["category_id"]
-            isOneToOne: false
-            referencedRelation: "categories"
-            referencedColumns: ["id"]
-          },
-        ]
+        Relationships: []
       }
       profiles: {
         Row: {
           avatar_url: string | null
           created_at: string
+          date_of_birth: string | null
           full_name: string | null
           id: string
           phone: string | null
@@ -183,6 +294,7 @@ export type Database = {
         Insert: {
           avatar_url?: string | null
           created_at?: string
+          date_of_birth?: string | null
           full_name?: string | null
           id: string
           phone?: string | null
@@ -191,6 +303,7 @@ export type Database = {
         Update: {
           avatar_url?: string | null
           created_at?: string
+          date_of_birth?: string | null
           full_name?: string | null
           id?: string
           phone?: string | null
@@ -198,53 +311,51 @@ export type Database = {
         }
         Relationships: []
       }
-      reviews: {
+      symptom_checks: {
         Row: {
-          comment: string | null
+          age: number | null
           created_at: string
-          customer_id: string
           id: string
-          product_id: string
-          rating: number
+          result: Json | null
+          symptoms: string
+          urgency: Database["public"]["Enums"]["urgency_level"] | null
+          user_id: string
         }
         Insert: {
-          comment?: string | null
+          age?: number | null
           created_at?: string
-          customer_id: string
           id?: string
-          product_id: string
-          rating: number
+          result?: Json | null
+          symptoms: string
+          urgency?: Database["public"]["Enums"]["urgency_level"] | null
+          user_id: string
         }
         Update: {
-          comment?: string | null
+          age?: number | null
           created_at?: string
-          customer_id?: string
           id?: string
-          product_id?: string
-          rating?: number
+          result?: Json | null
+          symptoms?: string
+          urgency?: Database["public"]["Enums"]["urgency_level"] | null
+          user_id?: string
         }
-        Relationships: [
-          {
-            foreignKeyName: "reviews_product_id_fkey"
-            columns: ["product_id"]
-            isOneToOne: false
-            referencedRelation: "products"
-            referencedColumns: ["id"]
-          },
-        ]
+        Relationships: []
       }
       user_roles: {
         Row: {
+          created_at: string
           id: string
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
         Insert: {
+          created_at?: string
           id?: string
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
         Update: {
+          created_at?: string
           id?: string
           role?: Database["public"]["Enums"]["app_role"]
           user_id?: string
@@ -256,6 +367,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      get_user_roles: {
+        Args: { _user_id: string }
+        Returns: Database["public"]["Enums"]["app_role"][]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -265,8 +380,9 @@ export type Database = {
       }
     }
     Enums: {
-      app_role: "admin" | "vendor" | "customer"
-      booking_status: "pending" | "confirmed" | "cancelled" | "completed"
+      app_role: "admin" | "doctor" | "patient"
+      appointment_status: "pending" | "confirmed" | "completed" | "cancelled"
+      urgency_level: "low" | "moderate" | "high" | "emergency"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -394,8 +510,9 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
-      app_role: ["admin", "vendor", "customer"],
-      booking_status: ["pending", "confirmed", "cancelled", "completed"],
+      app_role: ["admin", "doctor", "patient"],
+      appointment_status: ["pending", "confirmed", "completed", "cancelled"],
+      urgency_level: ["low", "moderate", "high", "emergency"],
     },
   },
 } as const
