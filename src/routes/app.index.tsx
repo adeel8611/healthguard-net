@@ -1,9 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/lib/auth-context";
-import { useCart } from "@/lib/cart-context";
 import { supabase } from "@/integrations/supabase/client";
-import { Bell, Calendar, FileText, Pill, Sparkles, Stethoscope, BrainCircuit, ShoppingCart } from "lucide-react";
+import { Bell, Calendar, FileText, Pill, Sparkles, Stethoscope, BrainCircuit } from "lucide-react";
 
 export const Route = createFileRoute("/app/")({ component: Dashboard });
 
@@ -13,7 +12,6 @@ type Report = { id: string; title: string; report_type: string | null; created_a
 
 function Dashboard() {
   const { user } = useAuth();
-  const { cartCount } = useCart();
   const [name, setName] = useState<string>("");
   const [appts, setAppts] = useState<Appt[]>([]);
   const [reminders, setReminders] = useState<Reminder[]>([]);
@@ -78,13 +76,8 @@ function Dashboard() {
             <h1 className="font-display font-extrabold text-2xl">{first} 👋</h1>
             <p className="text-sm text-foreground/70 mt-1">How are you feeling today?</p>
           </div>
-          <Link to="/app/cart" className="relative bg-card p-3 rounded-2xl shadow-card hover:shadow-glow transition-shadow">
-            <ShoppingCart size={20} className="text-primary" />
-            {cartCount > 0 && (
-              <span className="absolute -top-1 -right-1 bg-destructive text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center animate-pulse">
-                {cartCount > 9 ? "9+" : cartCount}
-              </span>
-            )}
+          <Link to="/app/profile" className="relative bg-card p-3 rounded-2xl shadow-card hover:shadow-glow transition-shadow">
+            <Bell size={20} className="text-primary" />
           </Link>
         </div>
       </div>
