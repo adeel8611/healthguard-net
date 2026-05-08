@@ -7,7 +7,7 @@ import { Bell, Calendar, FileText, Pill, Sparkles, Stethoscope, BrainCircuit, Sh
 
 export const Route = createFileRoute("/app/")({ component: Dashboard });
 
-type Appt = { id: string; scheduled_at: string; reason: string | null; status: string; doctors: { specialization: string; profiles: { full_name: string | null } | null } | null };
+type Appt = { id: string; scheduled_at: string; reason: string | null; status: string; doctor_id: string; doctors: { user_id: string; specialization: string; profiles: { full_name: string | null } | null } | null };
 type Reminder = { id: string; medicine_name: string; dosage: string | null; times: string[] };
 type Report = { id: string; title: string; report_type: string | null; created_at: string };
 
@@ -25,7 +25,7 @@ function Dashboard() {
       const [{ data: p }, { data: a }, { data: rm }, { data: rp }] = await Promise.all([
         supabase.from("profiles").select("full_name").eq("id", user.id).maybeSingle(),
         supabase.from("appointments")
-          .select("id, scheduled_at, reason, status, doctors(specialization, profiles:user_id(full_name))")
+          .select("id, scheduled_at, reason, status, doctor_id, doctors(user_id, specialization)")
           .eq("patient_id", user.id)
           .gte("scheduled_at", new Date().toISOString())
           .order("scheduled_at", { ascending: true })
@@ -34,7 +34,31 @@ function Dashboard() {
         supabase.from("lab_reports").select("id, title, report_type, created_at").eq("user_id", user.id).order("created_at", { ascending: false }).limit(3),
       ]);
       setName((p?.full_name as string) ?? "");
-      setAppts((a as unknown as Appt[]) ?? []);
+
+      if (a && a.length > 0) {
+        const userIds = a.map(appt => appt.doctors?.user_id).filter(Boolean) as string[];
+        let profilesData: { id: string; full_name: string | null }[] = [];
+
+        if (userIds.length > 0) {
+          const { data: profiles } = await supabase.from("profiles").select("id, full_name").in("id", userIds);
+          profilesData = profiles || [];
+        }
+
+        const profileMap = new Map(profilesData.map(p => [p.id, p]));
+
+        const apptsWithProfiles = a.map(appt => ({
+          ...appt,
+          doctors: appt.doctors ? {
+            ...appt.doctors,
+            profiles: appt.doctors.user_id ? profileMap.get(appt.doctors.user_id) || null : null
+          } : null
+        }));
+
+        setAppts(apptsWithProfiles as Appt[]);
+      } else {
+        setAppts([]);
+      }
+
       setReminders((rm as unknown as Reminder[]) ?? []);
       setReports((rp as unknown as Report[]) ?? []);
     })();

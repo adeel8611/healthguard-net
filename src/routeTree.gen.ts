@@ -14,6 +14,7 @@ import { Route as AppRouteImport } from './routes/app'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AppIndexRouteImport } from './routes/app.index'
+import { Route as DoctorSetupRouteImport } from './routes/doctor.setup'
 import { Route as AuthSignupRouteImport } from './routes/auth.signup'
 import { Route as AuthLoginRouteImport } from './routes/auth.login'
 import { Route as AppSymptomsRouteImport } from './routes/app.symptoms'
@@ -48,6 +49,11 @@ const AppIndexRoute = AppIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => AppRoute,
+} as any)
+const DoctorSetupRoute = DoctorSetupRouteImport.update({
+  id: '/setup',
+  path: '/setup',
+  getParentRoute: () => DoctorRoute,
 } as any)
 const AuthSignupRoute = AuthSignupRouteImport.update({
   id: '/auth/signup',
@@ -99,7 +105,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/app': typeof AppRouteWithChildren
-  '/doctor': typeof DoctorRoute
+  '/doctor': typeof DoctorRouteWithChildren
   '/app/cart': typeof AppCartRoute
   '/app/doctors': typeof AppDoctorsRoute
   '/app/medicines': typeof AppMedicinesRoute
@@ -109,12 +115,13 @@ export interface FileRoutesByFullPath {
   '/app/symptoms': typeof AppSymptomsRoute
   '/auth/login': typeof AuthLoginRoute
   '/auth/signup': typeof AuthSignupRoute
+  '/doctor/setup': typeof DoctorSetupRoute
   '/app/': typeof AppIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
-  '/doctor': typeof DoctorRoute
+  '/doctor': typeof DoctorRouteWithChildren
   '/app/cart': typeof AppCartRoute
   '/app/doctors': typeof AppDoctorsRoute
   '/app/medicines': typeof AppMedicinesRoute
@@ -124,6 +131,7 @@ export interface FileRoutesByTo {
   '/app/symptoms': typeof AppSymptomsRoute
   '/auth/login': typeof AuthLoginRoute
   '/auth/signup': typeof AuthSignupRoute
+  '/doctor/setup': typeof DoctorSetupRoute
   '/app': typeof AppIndexRoute
 }
 export interface FileRoutesById {
@@ -131,7 +139,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/app': typeof AppRouteWithChildren
-  '/doctor': typeof DoctorRoute
+  '/doctor': typeof DoctorRouteWithChildren
   '/app/cart': typeof AppCartRoute
   '/app/doctors': typeof AppDoctorsRoute
   '/app/medicines': typeof AppMedicinesRoute
@@ -141,6 +149,7 @@ export interface FileRoutesById {
   '/app/symptoms': typeof AppSymptomsRoute
   '/auth/login': typeof AuthLoginRoute
   '/auth/signup': typeof AuthSignupRoute
+  '/doctor/setup': typeof DoctorSetupRoute
   '/app/': typeof AppIndexRoute
 }
 export interface FileRouteTypes {
@@ -159,6 +168,7 @@ export interface FileRouteTypes {
     | '/app/symptoms'
     | '/auth/login'
     | '/auth/signup'
+    | '/doctor/setup'
     | '/app/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -174,6 +184,7 @@ export interface FileRouteTypes {
     | '/app/symptoms'
     | '/auth/login'
     | '/auth/signup'
+    | '/doctor/setup'
     | '/app'
   id:
     | '__root__'
@@ -190,6 +201,7 @@ export interface FileRouteTypes {
     | '/app/symptoms'
     | '/auth/login'
     | '/auth/signup'
+    | '/doctor/setup'
     | '/app/'
   fileRoutesById: FileRoutesById
 }
@@ -197,7 +209,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRoute
   AppRoute: typeof AppRouteWithChildren
-  DoctorRoute: typeof DoctorRoute
+  DoctorRoute: typeof DoctorRouteWithChildren
   AuthLoginRoute: typeof AuthLoginRoute
   AuthSignupRoute: typeof AuthSignupRoute
 }
@@ -238,6 +250,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/app/'
       preLoaderRoute: typeof AppIndexRouteImport
       parentRoute: typeof AppRoute
+    }
+    '/doctor/setup': {
+      id: '/doctor/setup'
+      path: '/setup'
+      fullPath: '/doctor/setup'
+      preLoaderRoute: typeof DoctorSetupRouteImport
+      parentRoute: typeof DoctorRoute
     }
     '/auth/signup': {
       id: '/auth/signup'
@@ -329,11 +348,22 @@ const AppRouteChildren: AppRouteChildren = {
 
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
 
+interface DoctorRouteChildren {
+  DoctorSetupRoute: typeof DoctorSetupRoute
+}
+
+const DoctorRouteChildren: DoctorRouteChildren = {
+  DoctorSetupRoute: DoctorSetupRoute,
+}
+
+const DoctorRouteWithChildren =
+  DoctorRoute._addFileChildren(DoctorRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRoute,
   AppRoute: AppRouteWithChildren,
-  DoctorRoute: DoctorRoute,
+  DoctorRoute: DoctorRouteWithChildren,
   AuthLoginRoute: AuthLoginRoute,
   AuthSignupRoute: AuthSignupRoute,
 }

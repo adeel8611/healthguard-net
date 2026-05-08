@@ -19,10 +19,37 @@ function Doctors() {
 
   useEffect(() => {
     void (async () => {
-      let qq = supabase.from("doctors").select("id, user_id, specialization, bio, experience_years, consultation_fee, location, rating, profiles:user_id(full_name, avatar_url)").order("rating", { ascending: false }).limit(50);
-      if (q.trim()) qq = qq.ilike("specialization", `%${q.trim()}%`);
-      const { data } = await qq;
-      setDocs((data as unknown as Doc[]) ?? []);
+      try {
+        let query = supabase.from("doctors").select("*").order("rating", { ascending: false }).limit(50);
+        if (q.trim()) query = query.ilike("specialization", `%${q.trim()}%`);
+        const { data: doctorsData, error: doctorsError } = await query;
+
+        if (doctorsError) {
+          console.error("Error fetching doctors:", doctorsError);
+          setDocs([]);
+          return;
+        }
+
+        if (!doctorsData || doctorsData.length === 0) {
+          setDocs([]);
+          return;
+        }
+
+        const userIds = doctorsData.map(d => d.user_id);
+        const { data: profilesData } = await supabase.from("profiles").select("id, full_name, avatar_url").in("id", userIds);
+
+        const profileMap = new Map(profilesData?.map(p => [p.id, p]) || []);
+
+        const docsWithProfiles = doctorsData.map(doc => ({
+          ...doc,
+          profiles: profileMap.get(doc.user_id) || null
+        }));
+
+        setDocs(docsWithProfiles as Doc[]);
+      } catch (error) {
+        console.error("Error in doctor fetch:", error);
+        setDocs([]);
+      }
     })();
   }, [q]);
 
