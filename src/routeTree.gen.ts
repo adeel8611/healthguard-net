@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as DoctorRouteImport } from './routes/doctor'
+import { Route as IndexRouteImport } from './routes/index'
 import { Route as AppIndexRouteImport } from './routes/app.index'
 import { Route as DoctorSetupRouteImport } from './routes/doctor.setup'
 import { Route as AppDoctorsRouteImport } from './routes/app.doctors'
@@ -17,6 +18,11 @@ import { Route as AppDoctorsRouteImport } from './routes/app.doctors'
 const DoctorRoute = DoctorRouteImport.update({
   id: '/doctor',
   path: '/doctor',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AppIndexRoute = AppIndexRouteImport.update({
@@ -36,12 +42,14 @@ const AppDoctorsRoute = AppDoctorsRouteImport.update({
 } as any)
 
 export interface FileRoutesByFullPath {
+  '/': typeof IndexRoute
   '/doctor': typeof DoctorRouteWithChildren
   '/app/doctors': typeof AppDoctorsRoute
   '/doctor/setup': typeof DoctorSetupRoute
   '/app/': typeof AppIndexRoute
 }
 export interface FileRoutesByTo {
+  '/': typeof IndexRoute
   '/doctor': typeof DoctorRouteWithChildren
   '/app/doctors': typeof AppDoctorsRoute
   '/doctor/setup': typeof DoctorSetupRoute
@@ -49,6 +57,7 @@ export interface FileRoutesByTo {
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
+  '/': typeof IndexRoute
   '/doctor': typeof DoctorRouteWithChildren
   '/app/doctors': typeof AppDoctorsRoute
   '/doctor/setup': typeof DoctorSetupRoute
@@ -56,13 +65,14 @@ export interface FileRoutesById {
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/doctor' | '/app/doctors' | '/doctor/setup' | '/app/'
+  fullPaths: '/' | '/doctor' | '/app/doctors' | '/doctor/setup' | '/app/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/doctor' | '/app/doctors' | '/doctor/setup' | '/app'
-  id: '__root__' | '/doctor' | '/app/doctors' | '/doctor/setup' | '/app/'
+  to: '/' | '/doctor' | '/app/doctors' | '/doctor/setup' | '/app'
+  id: '__root__' | '/' | '/doctor' | '/app/doctors' | '/doctor/setup' | '/app/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
+  IndexRoute: typeof IndexRoute
   DoctorRoute: typeof DoctorRouteWithChildren
   AppDoctorsRoute: typeof AppDoctorsRoute
   AppIndexRoute: typeof AppIndexRoute
@@ -75,6 +85,13 @@ declare module '@tanstack/react-router' {
       path: '/doctor'
       fullPath: '/doctor'
       preLoaderRoute: typeof DoctorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/app/': {
@@ -113,6 +130,7 @@ const DoctorRouteWithChildren =
   DoctorRoute._addFileChildren(DoctorRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
+  IndexRoute: IndexRoute,
   DoctorRoute: DoctorRouteWithChildren,
   AppDoctorsRoute: AppDoctorsRoute,
   AppIndexRoute: AppIndexRoute,
